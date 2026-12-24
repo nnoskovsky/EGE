@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 5. Анализ и построение алгоритмов для исполнителей</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/prism.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1><span class="emoji">🔢</span>Срезы, строки, системы счисления</h1>
+        <p>Работа с двоичной записью чисел в Python</p>
+    </header>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#functions">🔑 Используемые функции</a></li>
+            <li><a href="#problem">📋 Задача 1: условие</a></li>
+            <li><a href="#code">💻 Программное решение</a></li>
+            <li><a href="#explanation">💡 Пояснения</a></li>
+            <li><a href="#answer">✅ Ответ</a></li>
+            <li><a href="#task2">📋 Задача 2: условие</a></li>
+            <li><a href="#task2-manual">🧠 Задача 2: устное решение</a></li>
+            <li><a href="#task2-brute">💻 Задача 2: полный перебор</a></li>
+            <li><a href="#task2-combo">⚡ Задача 2: программа + устно</a></li>
+            <li><a href="#task2-answer">✅ Задача 2: ответ</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section id="functions" class="section">
+            <h2><span class="emoji">🔑</span>Используемые функции</h2>
+
+            <p>Тема задания опирается на три инструмента Python: <strong>срезы</strong>, <strong>строки</strong> и функции перевода между <strong>системами счисления</strong>.</p>
+
+            <div class="task-card">
+                <h4><span class="code">bin(число)</span></h4>
+                <div class="solution">
+                    <p>Переводит число из десятичной системы счисления в двоичную.</p>
+                    <p>Возвращает строку в формате <span class="code">0bXXXXX</span>, которая является двоичным представлением числа.</p>
+                    <p>Поэтому для использования этой функции в вычислениях необходимо избавляться от первых двух символов при помощи среза: <span class="code">bin(число)[2:]</span></p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4><span class="code">int(строка, система_счисления)</span></h4>
+                <div class="solution">
+                    <p>Переводит число, представленное в виде строки из какой-либо системы счисления, в десятичную.</p>
+                    <p>Максимальная система счисления, которую может обработать функция — <strong>36</strong>.</p>
+                    <p>Символы строки должны соответствовать символам данной системы счисления.</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>💡 Совет:</strong> Связка <span class="code">bin(n)[2:]</span> и <span class="code">int(строка, 2)</span> позволяет свободно переключаться между десятичным и двоичным представлением числа.
+            </div>
+        </section>
+
+        <section id="problem" class="section">
+            <h2><span class="emoji">📋</span>Задача 1. Условие задачи</h2>
+
+            <p>На вход алгоритма подаётся натуральное число <strong>N</strong>. Алгоритм строит по нему новое число <strong>R</strong> следующим образом.</p>
+
+            <ol>
+                <li>Строится двоичная запись числа N.</li>
+                <li>Далее эта запись обрабатывается по следующему правилу:
+                    <ul>
+                        <li>а) если сумма цифр в двоичной записи числа чётная, то к этой записи слева дописывается <strong>10</strong>, а затем два правых разряда заменяются на <strong>00</strong>;</li>
+                        <li>б) если сумма цифр в двоичной записи числа нечётная, то к этой записи слева дописывается <strong>11</strong>, а затем два правых разряда заменяются на <strong>11</strong>.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <p>Полученная таким образом запись является двоичной записью искомого числа R.</p>
+
+            <div class="warning">
+                <strong>❓ Вопрос:</strong> Укажите максимальное число R, которое может быть получено при обработке числа N, меньшего 30. В ответе запишите это число в десятичной системе счисления.
+            </div>
+        </section>
+
+        <section id="code" class="section">
+            <h2><span class="emoji">💻</span>Программное решение</h2>
+
+            <p>Так как диапазон значений N мал (N &lt; 30), проще всего решить задачу <strong>методом подбора</strong> — перебрать все подходящие N и найти максимальное R.</p>
+
+            <div class="task-card">
+                <h4>Python решение:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">maxr = 0
+# Решаем методом подбора
+for n in range(4, 29):
+    # bin(&lt;число&gt;) - функция, переводящая число в двоичную систему (в виде 0b0100101)
+    # [2:] - срез, убирающий ненужные 2 символа в начале строки
+    binary = bin(n)[2:]
+    if binary.count('1') % 2 == 0:
+        binary = "10" + binary[:-2] + "00"
+    else:
+        binary = "11" + binary[:-2] + "11"
+    # int(&lt;строка&gt;, &lt;система ИЗ которой переводим&gt;) - переводит строку из любой системы в десятичную
+    R = int(binary, 2)
+    maxr = max(maxr, R)
+print(maxr)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Объяснение кода:</h3>
+            <ul>
+                <li><strong>range(4, 29):</strong> Перебираем натуральные N, меньшие 30 (нижняя граница взята с запасом, чтобы двоичная запись содержала минимум 2 разряда)</li>
+                <li><strong>bin(n)[2:]:</strong> Получаем двоичную запись числа n без префикса <span class="code">0b</span></li>
+                <li><strong>binary.count('1') % 2:</strong> Считаем сумму цифр по модулю 2, то есть чётность количества единиц</li>
+                <li><strong>binary[:-2]:</strong> Срез, отбрасывающий два последних (правых) разряда двоичной записи</li>
+                <li><strong>"10" + ... + "00" / "11" + ... + "11":</strong> Дописываем слева два разряда и заменяем два правых разряда согласно условию</li>
+                <li><strong>int(binary, 2):</strong> Переводим полученную двоичную строку обратно в десятичное число R</li>
+                <li><strong>maxr = max(maxr, R):</strong> Запоминаем максимальное найденное значение R</li>
+            </ul>
+        </section>
+
+        <section id="explanation" class="section">
+            <h2><span class="emoji">💡</span>Пояснения результатов</h2>
+
+            <p>Перебор всех N от 4 до 28 позволяет найти R для каждого N и выбрать максимальное значение. Чем больше единиц в двоичной записи N и чем «удачнее» её чётность, тем больше итоговое R.</p>
+
+            <div class="task-card">
+                <h4>Пример работы алгоритма (N = 28) — вариант, дающий максимум:</h4>
+                <div class="solution">
+                    <p>1. Двоичная запись: <strong>28</strong><sub>10</sub> = <strong>11100</strong><sub>2</sub></p>
+                    <p>2. Сумма цифр = 3 (нечётная) ⟹ дописываем <strong>11</strong> слева, заменяем 2 правых разряда на <strong>11</strong>: <strong>11</strong>111<strong>11</strong> = <strong>1111111</strong><sub>2</sub></p>
+                    <p>3. Переводим в десятичную: <strong>1111111</strong><sub>2</sub> = <strong>127</strong><sub>10</sub></p>
+                </div>
+            </div>
+
+            <p>Перебрав все N от 4 до 28, находим, что максимальное значение R достигается именно при N = 28.</p>
+        </section>
+
+        <section id="answer" class="section">
+            <h2><span class="emoji">✅</span>Итоговый ответ</h2>
+
+            <div class="example-box">
+                <h3>Результат работы программы:</h3>
+                <p style="font-size: 1.2rem; text-align: center; padding: 20px; background: #e3f2fd; border-radius: 8px; margin: 15px 0;">
+                    <strong>maxr = <span style="color: #1976d2; font-size: 1.4rem;">127</span></strong>
+                </p>
+            </div>
+
+            <div class="warning">
+                <strong>📌 Ответ:</strong> <strong>127</strong>
+            </div>
+        </section>
+
+        <section id="task2" class="section">
+            <h2><span class="emoji">📋</span>Задача 2. Условие задачи</h2>
+
+            <div class="task-card">
+                <h4>Задание</h4>
+                <div class="solution">
+                    <p>Алгоритм получает на вход натуральное число <strong>N</strong> и строит по нему новое число <strong>R</strong> следующим образом:</p>
+                    <p><strong>1.</strong> Строится двоичная запись числа N.</p>
+                    <p><strong>2.</strong> Подсчитывается количество чётных и нечётных цифр в десятичной записи заданного числа. Если в десятичной записи больше чётных цифр, то в конец двоичной записи дописывается <strong>1</strong>, если нечётных — <strong>0</strong>. Если чётных и нечётных цифр в десятичной записи поровну, то в конец двоичной записи дописывается <strong>0</strong>, если данное число чётное, и <strong>1</strong> — если нечётное.</p>
+                    <p><strong>3–4.</strong> Пункт 2 повторяется для вновь полученных чисел ещё два раза.</p>
+                    <p><strong>5.</strong> Результатом работы алгоритма становится десятичная запись полученного числа R.</p>
+                    <p><em>Пример.</em> Дано число N = 14. Алгоритм работает следующим образом.</p>
+                    <p>1. Строим двоичную запись: 14<sub>10</sub> = 1110<sub>2</sub>.</p>
+                    <p>2. В записи числа 14 чётных и нечётных цифр поровну. Число 14 чётное, дописываем к двоичной записи 0, получаем 11100<sub>2</sub> = 28<sub>10</sub>.</p>
+                    <p>3. В записи числа 28 чётных цифр больше, дописываем к двоичной записи 1, получаем 111001<sub>2</sub> = 57<sub>10</sub>.</p>
+                    <p>4. В записи числа 57 нечётных цифр больше, дописываем к двоичной записи 0, получаем 1110010<sub>2</sub> = 114<sub>10</sub>.</p>
+                    <p>5. Результат работы алгоритма R = 114.</p>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>❓ Вопрос:</strong> Определите количество принадлежащих отрезку [123&nbsp;455; 987&nbsp;654&nbsp;321] чисел, которые могут получиться в результате работы этого алгоритма.
+            </div>
+
+            <h3>Разбор примера из условия (N = 14)</h3>
+            <p>Каждый проход пункта 2 смотрит на <strong>текущее число</strong> (оно меняется после каждого прохода) и дописывает к его двоичной записи один бит:</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Проход</th>
+                        <th>Текущее число x</th>
+                        <th>Чётных цифр</th>
+                        <th>Нечётных цифр</th>
+                        <th>Дописываем</th>
+                        <th>Новое число</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>14</td>
+                        <td>1 (цифра 4)</td>
+                        <td>1 (цифра 1)</td>
+                        <td>поровну, x чётное → <strong>0</strong></td>
+                        <td>11100<sub>2</sub> = 28</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>28</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>чётных больше → <strong>1</strong></td>
+                        <td>111001<sub>2</sub> = 57</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>57</td>
+                        <td>0</td>
+                        <td>2</td>
+                        <td>нечётных больше → <strong>0</strong></td>
+                        <td>1110010<sub>2</sub> = 114</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="success">
+                <strong>💡 Ключевое наблюдение:</strong> дописать цифру <span class="code">b</span> в конец двоичной записи числа <span class="code">x</span> — это то же самое, что вычислить <span class="code">2·x + b</span> (так же, как в десятичной системе дописывание цифры справа равносильно умножению на 10 и прибавлению этой цифры). Проверка: 14 → 2·14 + 0 = 28 → 2·28 + 1 = 57 → 2·57 + 0 = 114. Поэтому двоичную запись можно вообще не строить — достаточно считать <span class="code">x → 2·x + b</span>.
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Особенность задачи:</strong> диапазон значений огромен — N может достигать почти <strong>123&nbsp;млн</strong>. Простой перебор в лоб будет работать очень долго, поэтому здесь особенно полезно сначала подумать «руками» и только потом подключать программу. Ниже разобраны три способа: <strong>устное решение</strong>, <strong>полный перебор</strong> и <strong>двухэтапное решение «устно + программа»</strong>.
+            </div>
+        </section>
+
+        <section id="task2-manual" class="section">
+            <h2><span class="emoji">🧠</span>Задача 2. Способ 1: устное решение</h2>
+
+            <div class="task-card">
+                <h4>Шаг 1. Сколько получается после трёх проходов</h4>
+                <div class="solution">
+                    <p>Пусть на проходах дописываются биты <span class="code">b₁</span>, <span class="code">b₂</span>, <span class="code">b₃</span>. Так как каждый проход — это <span class="code">x → 2·x + b</span>, то:</p>
+                    <p><span class="code">x₁ = 2·N + b₁</span></p>
+                    <p><span class="code">x₂ = 2·x₁ + b₂ = 4·N + 2·b₁ + b₂</span></p>
+                    <p><span class="code">R = 2·x₂ + b₃ = 8·N + (4·b₁ + 2·b₂ + b₃) = 8·N + d</span></p>
+                    <p>Здесь <span class="code">d</span> — число, двоичная запись которого <span class="code">b₁b₂b₃</span>, то есть <span class="code">0 ≤ d ≤ 7</span>. Иначе говоря, к двоичной записи N справа дописываются три бита.</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Шаг 2. Разные N дают разные R</h4>
+                <div class="solution">
+                    <p>Так как <span class="code">d &lt; 8</span>, то <span class="code">R // 8 = N</span> (целая часть от деления R на 8). То есть по числу R однозначно восстанавливается исходное N, а значит <strong>два разных N никогда не дадут одинаковое R</strong>.</p>
+                    <p>Поэтому количество различных чисел R в отрезке равно <strong>количеству натуральных N</strong>, для которых <span class="code">123&nbsp;455 ≤ R ≤ 987&nbsp;654&nbsp;321</span>. Что именно дописывается (значение d) на каждом проходе, для подсчёта почти не важно — важно только, что <span class="code">8·N ≤ R ≤ 8·N + 7</span>.</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Шаг 3. Находим границы для N</h4>
+                <div class="solution">
+                    <p><strong>Нижняя граница отрезка (R ≥ 123&nbsp;455).</strong> Делим на 8: <span class="code">123&nbsp;455 / 8 = 15&nbsp;431,875</span>.</p>
+                    <ul>
+                        <li><strong>N ≥ 15&nbsp;432</strong>: <span class="code">R ≥ 8·15&nbsp;432 = 123&nbsp;456</span> — число R при любом d не меньше нижней границы отрезка.</li>
+                        <li><strong>N ≤ 15&nbsp;430</strong>: <span class="code">R ≤ 8·15&nbsp;430 + 7 = 123&nbsp;447 &lt; 123&nbsp;455</span> — при любом d число R не дотягивает до отрезка.</li>
+                        <li><strong>N = 15&nbsp;431</strong>: <span class="code">8·N = 123&nbsp;448</span>, значит <span class="code">R = 123&nbsp;448 + d</span>. Чтобы R ≥ 123&nbsp;455, нужно <span class="code">d = 7</span>. Это <strong>пограничный случай</strong> — его нужно проверить по алгоритму.</li>
+                    </ul>
+
+                    <p><strong>Верхняя граница отрезка (R ≤ 987&nbsp;654&nbsp;321).</strong> Делим на 8: <span class="code">987&nbsp;654&nbsp;321 / 8 = 123&nbsp;456&nbsp;790,125</span>.</p>
+                    <ul>
+                        <li><strong>N ≤ 123&nbsp;456&nbsp;789</strong>: <span class="code">R ≤ 8·123&nbsp;456&nbsp;789 + 7 = 987&nbsp;654&nbsp;319</span> — при любом d число R не больше верхней границы отрезка.</li>
+                        <li><strong>N ≥ 123&nbsp;456&nbsp;791</strong>: <span class="code">R ≥ 8·123&nbsp;456&nbsp;791 = 987&nbsp;654&nbsp;328 &gt; 987&nbsp;654&nbsp;321</span> — при любом d число R превышает границу.</li>
+                        <li><strong>N = 123&nbsp;456&nbsp;790</strong>: <span class="code">8·N = 987&nbsp;654&nbsp;320</span>, значит <span class="code">R = 987&nbsp;654&nbsp;320 + d</span>. Чтобы R ≤ 987&nbsp;654&nbsp;321, нужно <span class="code">d ≤ 1</span>. Это второй <strong>пограничный случай</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Шаг 4. Проверяем два пограничных случая по алгоритму</h4>
+                <div class="solution">
+                    <p><strong>N = 15&nbsp;431</strong> (нужно <span class="code">d = 7</span>, то есть дописать 111):</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Проход</th>
+                                <th>Число x</th>
+                                <th>Чётные цифры</th>
+                                <th>Нечётные цифры</th>
+                                <th>Дописываем</th>
+                                <th>Новое число 2·x + b</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>15431</td>
+                                <td>1 (4)</td>
+                                <td>4 (1, 5, 3, 1)</td>
+                                <td>нечётных больше → <strong>0</strong></td>
+                                <td>30862</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>30862</td>
+                                <td>4 (0, 8, 6, 2)</td>
+                                <td>1 (3)</td>
+                                <td>чётных больше → <strong>1</strong></td>
+                                <td>61725</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>61725</td>
+                                <td>2 (6, 2)</td>
+                                <td>3 (1, 7, 5)</td>
+                                <td>нечётных больше → <strong>0</strong></td>
+                                <td>123450</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Дописано <span class="code">010₂ = 2</span>, а нужно было 7. Получили <span class="code">R = 123&nbsp;450 &lt; 123&nbsp;455</span> — число N = 15&nbsp;431 <strong>не подходит</strong>.</p>
+
+                    <p><strong>N = 123&nbsp;456&nbsp;790</strong> (нужно <span class="code">d ≤ 1</span>, то есть дописать 000 или 001):</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Проход</th>
+                                <th>Число x</th>
+                                <th>Чётные цифры</th>
+                                <th>Нечётные цифры</th>
+                                <th>Дописываем</th>
+                                <th>Новое число 2·x + b</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>123456790</td>
+                                <td>4 (2, 4, 6, 0)</td>
+                                <td>5 (1, 3, 5, 7, 9)</td>
+                                <td>нечётных больше → <strong>0</strong></td>
+                                <td>246913580</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>246913580</td>
+                                <td>5 (2, 4, 6, 8, 0)</td>
+                                <td>4 (9, 1, 3, 5)</td>
+                                <td>чётных больше → <strong>1</strong></td>
+                                <td>493827161</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>493827161</td>
+                                <td>4 (4, 8, 2, 6)</td>
+                                <td>5 (9, 3, 7, 1, 1)</td>
+                                <td>нечётных больше → <strong>0</strong></td>
+                                <td>987654322</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Дописано <span class="code">010₂ = 2</span>, а нужно было не больше 1. Получили <span class="code">R = 987&nbsp;654&nbsp;322 &gt; 987&nbsp;654&nbsp;321</span> — число N = 123&nbsp;456&nbsp;790 <strong>тоже не подходит</strong>.</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Шаг 5. Считаем подходящие N</h4>
+                <div class="solution">
+                    <p>Подходят все N от <span class="code">15&nbsp;432</span> до <span class="code">123&nbsp;456&nbsp;789</span> включительно, пограничные N = 15&nbsp;431 и N = 123&nbsp;456&nbsp;790 не подходят:</p>
+                    <p><span class="code">123&nbsp;456&nbsp;789 − 15&nbsp;432 + 1 = 123&nbsp;441&nbsp;358</span></p>
+                    <p>Каждому такому N соответствует своё R (Шаг 2), поэтому в отрезке находится ровно <strong>123&nbsp;441&nbsp;358</strong> различных чисел R.</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>📌 Ответ (Способ 1):</strong> <strong>123441358</strong>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Типичная ловушка:</strong> границы отрезка подобраны так, что пограничные N «почти» подходят (R = 123&nbsp;450 при нижней границе 123&nbsp;455 и R = 987&nbsp;654&nbsp;322 при верхней границе 987&nbsp;654&nbsp;321). Если не проверить эти два числа по алгоритму, а просто посчитать «по границам», можно ошибиться на единицу или две.
+            </div>
+        </section>
+
+        <section id="task2-brute" class="section">
+            <h2><span class="emoji">💻</span>Задача 2. Способ 2: программное решение (полный перебор)</h2>
+
+            <p>Программа может проделать то же самое «в лоб»: перебрать все N, построить для каждого R и посчитать те, что попали в отрезок. Верхнюю границу перебора даёт неравенство <span class="code">R ≥ 8·N</span>: если <span class="code">8·N &gt; 987&nbsp;654&nbsp;321</span>, то и R больше границы, значит перебирать нужно <span class="code">N ≤ 987&nbsp;654&nbsp;321 // 8 = 123&nbsp;456&nbsp;790</span>.</p>
+
+            <div class="task-card">
+                <h4>Python решение:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">def step(x):
+    """Один проход пункта 2: дописываем бит к двоичной записи числа x"""
+    s = str(x)                                # десятичная запись числа
+    even = sum(s.count(d) for d in '02468')   # количество чётных цифр
+    odd = len(s) - even                       # количество нечётных цифр
+    if even &gt; odd:
+        bit = 1
+    elif even &lt; odd:
+        bit = 0
+    else:
+        bit = x % 2    # поровну: 0 для чётного числа, 1 для нечётного
+    # дописать бит справа к двоичной записи == умножить число на 2 и прибавить бит
+    # (то же самое: int(bin(x)[2:] + str(bit), 2), но так заметно медленнее)
+    return x * 2 + bit
+
+
+count = 0
+for n in range(1, 123456791):
+    r = step(step(step(n)))       # три прохода пункта 2
+    if 123455 &lt;= r &lt;= 987654321:
+        count += 1
+print(count)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Объяснение кода:</h3>
+            <ul>
+                <li><strong>step(x):</strong> один проход пункта 2 — по десятичной записи числа считает чётные и нечётные цифры и возвращает число, полученное дописыванием нужного бита к его двоичной записи.</li>
+                <li><strong>sum(s.count(d) for d in '02468'):</strong> для каждой чётной цифры считаем, сколько раз она встречается в строке <span class="code">s</span>, и складываем.</li>
+                <li><strong>bit = x % 2:</strong> случай «поровну» — дописываем 0, если число чётное, и 1, если нечётное. Это и есть остаток от деления на 2.</li>
+                <li><strong>x * 2 + bit:</strong> дописывание бита в конец двоичной записи (см. «Ключевое наблюдение» выше).</li>
+                <li><strong>step(step(step(n))):</strong> пункт 2 выполняется в сумме три раза, причём каждый следующий проход применяется к числу, полученному на предыдущем.</li>
+                <li><strong>range(1, 123456791):</strong> перебираем все натуральные N вплоть до 123&nbsp;456&nbsp;790 (верхняя граница range не включается).</li>
+            </ul>
+
+            <div class="success">
+                <p><strong>Программа выведет:</strong></p>
+                <div style="font-family: 'Courier New', monospace; background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <code>123441358</code>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>⏱️ Время работы:</strong> перебор содержит больше <strong>123 миллионов</strong> итераций по три вызова функции в каждой. На обычном компьютере программа считает около <strong>7–8 минут</strong> (на экзаменационном может быть заметно дольше). Для проверки ответа такой способ годится, но дождаться его на экзамене рискованно — надёжнее использовать Способ 3.
+            </div>
+
+            <div class="success">
+                <strong>📌 Ответ (Способ 2):</strong> <strong>123441358</strong> — совпадает с устным решением.
+            </div>
+        </section>
+
+        <section id="task2-combo" class="section">
+            <h2><span class="emoji">⚡</span>Задача 2. Способ 3: решение в два этапа (устно + программа)</h2>
+
+            <p>Самое быстрое и надёжное решение — разделить работу: <strong>рассуждения</strong> оставить человеку, а <strong>громоздкие проверки</strong> поручить программе.</p>
+
+            <div class="task-card">
+                <h4>Этап 1 (устно): сводим задачу к подсчёту</h4>
+                <div class="solution">
+                    <ul>
+                        <li>Три прохода дописывают к двоичной записи N три бита, то есть <span class="code">R = 8·N + d</span>, <span class="code">0 ≤ d ≤ 7</span>.</li>
+                        <li>Разные N дают разные R, так как <span class="code">N = R // 8</span>. Значит, нужно посчитать количество N, для которых R попадает в отрезок <span class="code">[lo; hi]</span>, где <span class="code">lo = 123&nbsp;455</span>, <span class="code">hi = 987&nbsp;654&nbsp;321</span>.</li>
+                        <li>Если <span class="code">8·N ≥ lo</span> и <span class="code">8·N + 7 ≤ hi</span>, то R попадает в отрезок при <strong>любом</strong> d — такие N считаем по формуле, не вычисляя R.</li>
+                        <li>Для N вне этой зоны, но всё ещё близких к границам (когда отрезок «разрезает» восьмёрку <span class="code">8·N … 8·N + 7</span>), результат зависит от d — такие N нужно проверить алгоритмом. Их всего по одному на каждую границу.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Этап 2 (программа): считаем «безопасные» N и проверяем граничные</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">def R(n):
+    """Результат работы алгоритма для числа n (три прохода пункта 2)"""
+    for _ in range(3):
+        s = str(n)
+        even = sum(s.count(d) for d in '02468')
+        odd = len(s) - even
+        if even &gt; odd:
+            bit = 1
+        elif even &lt; odd:
+            bit = 0
+        else:
+            bit = n % 2
+        n = n * 2 + bit     # дописали бит к двоичной записи
+    return n
+
+
+lo, hi = 123455, 987654321
+
+# «Безопасные» N: R попадает в отрезок при любом дописанном d (0..7)
+n_min = (lo + 7) // 8      # наименьшее N, для которого 8*N &gt;= lo      (15432)
+n_max = (hi - 7) // 8      # наибольшее N, для которого 8*N + 7 &lt;= hi  (123456789)
+count = n_max - n_min + 1
+
+# Граничные N: попадание в отрезок зависит от d, проверяем алгоритмом
+for n in range(lo // 8, n_min):            # N = 15431
+    if lo &lt;= R(n) &lt;= hi:
+        count += 1
+for n in range(n_max + 1, hi // 8 + 1):    # N = 123456790
+    if lo &lt;= R(n) &lt;= hi:
+        count += 1
+
+print(count)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Объяснение кода:</h3>
+            <ul>
+                <li><strong>R(n):</strong> та же функция, что и в Способе 2, только все три прохода записаны в цикле.</li>
+                <li><strong>n_min = (lo + 7) // 8:</strong> округление <span class="code">lo / 8</span> вверх — наименьшее N, при котором даже при <span class="code">d = 0</span> число R уже не меньше <span class="code">lo</span>.</li>
+                <li><strong>n_max = (hi - 7) // 8:</strong> наибольшее N, при котором даже при <span class="code">d = 7</span> число R ещё не больше <span class="code">hi</span>.</li>
+                <li><strong>count = n_max - n_min + 1:</strong> количество «безопасных» N — все они подходят без дополнительных проверок.</li>
+                <li><strong>range(lo // 8, n_min) и range(n_max + 1, hi // 8 + 1):</strong> граничные N — по одному у нижней и у верхней границы. Для них R вычисляется по алгоритму и проверяется на принадлежность отрезку.</li>
+            </ul>
+
+            <div class="success">
+                <p><strong>Программа выведет:</strong></p>
+                <div style="font-family: 'Courier New', monospace; background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <code>123441358</code>
+                </div>
+                <p>Выполняется мгновенно: оба граничных N не подошли (<span class="code">R(15431) = 123450</span> и <span class="code">R(123456790) = 987654322</span>), поэтому к количеству безопасных N <span class="code">123456789 − 15432 + 1 = 123441358</span> ничего не прибавилось.</p>
+            </div>
+
+            <div class="success">
+                <strong>📌 Ответ (Способ 3):</strong> <strong>123441358</strong> — совпадает с результатами Способов 1 и 2.
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Способ</th>
+                        <th>Что нужно</th>
+                        <th>Скорость</th>
+                        <th>Надёжность</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>1. Устное решение</td>
+                        <td>Рассуждения и два ручных прогона алгоритма</td>
+                        <td>Без компьютера</td>
+                        <td>Можно ошибиться в арифметике</td>
+                    </tr>
+                    <tr>
+                        <td>2. Полный перебор</td>
+                        <td>Простая программа, никаких рассуждений</td>
+                        <td>Около 7–8 минут</td>
+                        <td>Высокая</td>
+                    </tr>
+                    <tr>
+                        <td>3. Устно + программа</td>
+                        <td>Идея <span class="code">R = 8·N + d</span> и короткая программа</td>
+                        <td>Мгновенно</td>
+                        <td>Высокая ✅ Основной вариант</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="task2-answer" class="section">
+            <h2><span class="emoji">✅</span>Задача 2. Итоговый ответ</h2>
+
+            <div class="example-box">
+                <h3>Результат работы программы:</h3>
+                <p style="font-size: 1.2rem; text-align: center; padding: 20px; background: #e3f2fd; border-radius: 8px; margin: 15px 0;">
+                    <strong>count = <span style="color: #1976d2; font-size: 1.4rem;">123441358</span></strong>
+                </p>
+            </div>
+
+            <div class="warning">
+                <strong>📌 Ответ:</strong> <strong>123441358</strong>
+            </div>
+
+            <div class="success">
+                <strong>💡 Что запомнить:</strong>
+                <ul>
+                    <li>Дописывание бита справа к двоичной записи — это <span class="code">x → 2·x + b</span>; дописывание трёх бит — <span class="code">R = 8·N + d</span>, <span class="code">0 ≤ d ≤ 7</span>.</li>
+                    <li>Если в задаче «количество чисел R из отрезка» и R однозначно определяет N, то количество R равно количеству подходящих N. Перебирать нужно не все R из отрезка, а только N.</li>
+                    <li>Если перебор слишком длинный — сведите его к формуле для «безопасной» зоны и проверьте программой лишь граничные значения.</li>
+                    <li>Границы отрезка в таких задачах почти всегда подобраны так, что на границе есть «почти подходящие» значения — их обязательно нужно проверять отдельно.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <a href="#" id="backToTop" class="back-to-top" title="Вернуться в начало">↑</a>
+</div>
+
+<style>
+    .content-image {
+        max-width: 100%;
+        height: auto;
+        margin: 15px auto;
+        display: block;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .back-to-top {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #3498db;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        font-size: 24px;
+        text-decoration: none;
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+
+    .back-to-top.visible {
+        display: block;
+    }
+
+    .back-to-top:hover {
+        background: #2980b9;
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    pre {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        line-height: 1.5;
+    }
+
+    code {
+        font-family: 'Courier New', monospace;
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+    }
+
+    pre code {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .section ul {
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+
+    .section ul li {
+        margin-bottom: 8px;
+        line-height: 1.7;
+    }
+
+    .section ol {
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+
+    .section ol li {
+        margin-bottom: 8px;
+        line-height: 1.7;
+    }
+</style>
+
+<script>
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav a');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = '#3498db';
+            }
+        });
+    });
+</script>
+<script src="../assets/js/prism.js"></script>
+</body>
+</html>
